@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Card</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #fbd3e9, #bb377d);
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Card */
+.card {
+    background: white;
+    padding: 40px;
+    text-align: center;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    animation: popIn 0.8s ease;
+    position: relative;
+}
+
+/* Animation */
+@keyframes popIn {
+    0% { transform: scale(0.5); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* Image */
+.card img {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 20px;
+    margin-bottom: 20px;
+}
+
+/* Heading */
+.card h1 {
+    font-family: 'Dancing Script', cursive;
+    color: #ff4d6d;
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+}
+
+/* Buttons */
+.buttons {
+    position: relative;
+}
+
+button {
+    padding: 12px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s ease;
+    margin: 10px;
+}
+
+/* Yes Button */
+.yes {
+    background: #ff4d6d;
+    color: white;
+}
+
+.yes:hover {
+    background: #e63950;
+}
+
+/* No Button */
+.no {
+    background: #eee;
+    position: absolute;
+}
+
+</style>
+</head>
+<body>
+
+<div class="card">
+    <img src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif" alt="cute gif">
+    <h1>Will you be my Valentine?</h1>
+    <div class="buttons">
+        <button class="yes" onclick="yesClick()">Yes 💖</button>
+        <button class="no" onmouseover="moveButton()">No 😜</button>
+    </div>
+</div>
+
+<script>
+
+function yesClick() {
+    document.querySelector(".card").innerHTML =
+    "<h1>Yayyy!! 💕 I Love You 😍</h1>";
+}
+
+function moveButton() {
+    const button = document.querySelector(".no");
+    const x = Math.random() * 200 - 100;
+    const y = Math.random() * 200 - 100;
+    button.style.transform = `translate(${x}px, ${y}px)`;
+}
+
+</script>
+
+</body>
+</html>
